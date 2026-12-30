@@ -1,0 +1,40 @@
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache Files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django Database
+db.sqlite3
+db.sqlite3-journal
+
+# Environment Variables / Secrets
+.env
+.env.*
+!.env.example
+
+# Django Static and Media Files (generated)
+staticfiles/
+media/
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test and Coverage Files
+.pytest_cache/
+.coverage
+htmlcov/
+

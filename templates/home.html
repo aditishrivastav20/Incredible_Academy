@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Incredible Academy - learn, explore and achieve with notes, formulas, tricks and practice resources.">
+    <title>Incredible Academy | Learn • Explore • Achieve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav-wrap">
+        <a class="brand" href="{% url 'core:home' %}" aria-label="Incredible Academy home">
+            <span class="brand-mark">✧</span>
+            <span><strong>INCREDIBLE</strong><small>ACADEMY</small></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" id="mainNav">
+            <a class="active" href="#home">Home</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#resources">Resources</a>
+            <a href="#thought">Daily Thought</a>
+            <a href="#about">About</a>
+        </nav>
+        <a class="nav-cta" href="#subjects">Explore Learning <span>↗</span></a>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING JOURNEY STARTS HERE</div>
+            <h1>Learn beyond limits.<br><em>Achieve</em> beyond expectations.</h1>
+            <p class="hero-lead">One learning space for notes, formulas, smart tricks and meaningful guidance. सीखें, समझें और आगे बढ़ें।</p>
+            <div class="hero-actions">
+                <a class="button button-gold" href="#subjects">Explore Subjects <span>→</span></a>
+                <a class="button button-ghost" href="#about">Meet Your Educator</a>
+            </div>
+            <div class="hero-proof"><span class="proof-icon">✦</span><span>Concept clarity</span><i></i><span>Smart learning</span><i></i><span>Every learner</span></div>
+        </div>
+        <div class="hero-art" aria-label="Physics inspired learning illustration">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <div class="atom-core">IA</div>
+            <span class="atom-dot dot-a"></span><span class="atom-dot dot-b"></span><span class="atom-dot dot-c"></span>
+            <div class="floating-card card-top"><span>⚛</span><div><b>Think scientifically</b><small>Ask • Explore • Understand</small></div></div>
+            <div class="floating-card card-bottom"><span>✦</span><div><b>Every day, learn more</b><small>Small steps. Strong concepts.</small></div></div>
+        </div>
+    </div>
+    <div class="hero-bottom container"><span>POWERED BY INCREDIBLE PHYSICS</span><span>LEARN · EXPLORE · ACHIEVE</span></div>
+</section>
+
+<section class="intro-strip">
+    <div class="container intro-grid">
+        <div><span class="section-kicker">A BETTER WAY TO LEARN</span><h2>Knowledge that moves<br>you <em>forward.</em></h2></div>
+        <p>From school fundamentals to higher studies and competitive exam preparation, discover organized learning resources designed to make concepts easier to understand.</p>
+    </div>
+</section>
+
+<section class="section subjects-section" id="subjects">
+    <div class="container">
+        <div class="section-heading">
+            <div><span class="section-kicker">CHOOSE YOUR PATH</span><h2>Explore <em>Subjects</em></h2></div>
+            <p>Start with a subject. Build your understanding one chapter at a time.</p>
+        </div>
+        <div class="subject-grid">
+            {% for subject in subjects %}
+            <article class="subject-card {% if subject.name == 'Physics' %}featured-subject{% endif %}">
+                <div class="subject-top"><span class="subject-icon">{{ subject.icon }}</span><span class="subject-tag">{{ subject.tag }}</span></div>
+                <h3>{{ subject.name }}</h3><p>{{ subject.subtitle }}</p>
+                <a href="#resources" class="text-link">Explore resources <span>↗</span></a>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="future-note">More subjects and learning paths can be added as the academy grows.</p>
+    </div>
+</section>
+
+<section class="section resources-section" id="resources">
+    <div class="container">
+        <div class="section-heading">
+            <div><span class="section-kicker">YOUR STUDY TOOLKIT</span><h2>Learn it. <em>Master it.</em></h2></div>
+            <p>Useful resources for understanding, revising and practicing.</p>
+        </div>
+        <div class="feature-grid">
+            {% for feature in features %}
+            <article class="feature-card">
+                <div class="feature-icon">{{ feature.icon }}</div>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.desc }}</p>
+                <span class="feature-arrow">↗</span>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="quote-section" id="thought">
+    <div class="container quote-card">
+        <div class="quote-symbol">“</div>
+        <div><span class="section-kicker">A THOUGHT TO TAKE WITH YOU</span>
+            <blockquote>Every question is an opportunity to learn something new.</blockquote>
+            <p>— Incredible Academy</p>
+        </div>
+        <button class="share-button" id="shareQuote" type="button">Share thought <span>↗</span></button>
+    </div>
+</section>
+
+<section class="educator-section" id="about">
+    <div class="container educator-grid">
+        <div class="educator-emblem"><div class="emblem-ring">✧</div><span>INCREDIBLE<br>PHYSICS</span></div>
+        <div class="educator-copy"><span class="section-kicker">GUIDANCE THAT INSPIRES</span><h2>Learn with <em>purpose.</em></h2>
+            <p>Incredible Academy brings together the learning resources and guidance of M@@N SHUKLA, with a vision to make quality educational material more organized and accessible to students.</p>
+            <div class="educator-name">M@@N SHUKLA <small>Educator · Incredible Physics</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="community-band">
+    <div class="container community-inner"><div><span class="section-kicker">LEARN TOGETHER</span><h2>A community where<br><em>curiosity belongs.</em></h2><p>Student discussions, questions and shared learning are part of the journey.</p></div><a class="button button-dark" href="#footer">Stay connected <span>→</span></a></div>
+</section>
+</main>
+
+<footer class="site-footer" id="footer">
+    <div class="container footer-main">
+        <div class="footer-brand"><a class="brand brand-light" href="#home"><span class="brand-mark">✧</span><span><strong>INCREDIBLE</strong><small>ACADEMY</small></span></a><p>Learn · Explore · Achieve</p></div>
+        <div class="footer-links"><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#about">About</a><a href="mailto:hello@incredibleacademy.example">Contact</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© {% now "Y" %} Incredible Academy. All rights reserved.</span><span>Powered by Incredible Physics</span></div>
+</footer>
+</body>
+</html>
